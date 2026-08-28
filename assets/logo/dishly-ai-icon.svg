@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Dishly AI icon">
+  <defs>
+    <linearGradient id="sparkleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3C374"/>
+      <stop offset="100%" stop-color="#D98F2E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Plate: outer rim -->
+  <circle cx="60" cy="72" r="40" fill="none" stroke="#0E4D44" stroke-width="6"/>
+
+  <!-- Plate: inner well -->
+  <circle cx="60" cy="72" r="23" fill="none" stroke="#0E4D44" stroke-width="3" opacity="0.5"/>
+
+  <!-- AI sparkle, overlapping top-right of the rim -->
+  <path
+    d="M90 24
+       C91.5 33 94 38 103 40
+       C94 42 91.5 47 90 56
+       C88.5 47 86 42 77 40
+       C86 38 88.5 33 90 24 Z"
+    fill="url(#sparkleGrad)"/>
+
+  <!-- small companion spark for depth -->
+  <circle cx="106" cy="52" r="3.2" fill="#D98F2E" opacity="0.75"/>
+</svg>

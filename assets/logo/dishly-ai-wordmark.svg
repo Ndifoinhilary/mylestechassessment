@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 120" width="440" height="120" role="img" aria-label="Dishly AI logo">
+  <defs>
+    <linearGradient id="sparkleGradWM" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3C374"/>
+      <stop offset="100%" stop-color="#D98F2E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Icon group, scaled and positioned at left -->
+  <g transform="translate(4,4) scale(0.72)">
+    <circle cx="60" cy="72" r="40" fill="none" stroke="#0E4D44" stroke-width="6.5"/>
+    <circle cx="60" cy="72" r="23" fill="none" stroke="#0E4D44" stroke-width="3.4" opacity="0.5"/>
+    <path
+      d="M90 24
+         C91.5 33 94 38 103 40
+         C94 42 91.5 47 90 56
+         C88.5 47 86 42 77 40
+         C86 38 88.5 33 90 24 Z"
+      fill="url(#sparkleGradWM)"/>
+    <circle cx="106" cy="52" r="3.4" fill="#D98F2E" opacity="0.75"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="122" y="76" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="700"
+        font-size="46" fill="#12332C" letter-spacing="-0.5"
+        textLength="176" lengthAdjust="spacingAndGlyphs">dishly</text>
+
+  <text x="304" y="56" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="700"
+        font-size="20" fill="#D98F2E" letter-spacing="1">AI</text>
+</svg>
