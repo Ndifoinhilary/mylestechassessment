@@ -31,6 +31,12 @@ response schema, and each card carries an AI badge. The key is read from `.env`
 or from `--dart-define=GEMINI_API_KEY=...`; `.env` is git-ignored and nothing is
 hardcoded.
 
+The model defaults to `gemini-3.1-flash-lite` and can be overridden with
+`GEMINI_MODEL` in `.env` — free-tier latency varies, so if generation feels slow
+or the default is ever retired, switch models without touching the code. Requests
+run with a low thinking level, a 40s budget, and one retry on a transient 5xx;
+anything beyond that falls through to the curated library.
+
 ## The flow
 
 Welcome → five-step taste questionnaire → AI generation → personalised menu →

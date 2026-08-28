@@ -24,14 +24,14 @@ class DishImage extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final ratio = MediaQuery.devicePixelRatioOf(context);
-        final width = constraints.maxWidth.isFinite
+        final scaled = constraints.maxWidth.isFinite
             ? (constraints.maxWidth * ratio).round()
-            : null;
+            : 0;
 
         return Image.asset(
           asset,
           fit: fit,
-          cacheWidth: width,
+          cacheWidth: scaled > 0 ? scaled : null,
           filterQuality: FilterQuality.medium,
           errorBuilder: (context, _, _) => _PlatedFallback(seed: seed),
           frameBuilder: (context, child, frame, wasSynchronous) {

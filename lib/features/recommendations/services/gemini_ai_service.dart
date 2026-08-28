@@ -8,14 +8,21 @@ import '../models/food_recommendation.dart';
 import 'ai_service.dart';
 
 class GeminiAiService implements AiService {
-  GeminiAiService({http.Client? client}) : _client = client ?? http.Client();
+  GeminiAiService({http.Client? client, String? apiKey, String? model})
+    : _client = client ?? http.Client(),
+      _apiKey = (apiKey ?? AppConfig.geminiApiKey).trim(),
+      _model = model ?? AppConfig.geminiModel;
 
   final http.Client _client;
+  final String _apiKey;
+  final String _model;
 
-  static const _timeout = Duration(seconds: 20);
+  static const _timeout = Duration(seconds: 40);
+  static const _retryDelay = Duration(milliseconds: 1500);
+  static const _transientCodes = {429, 500, 502, 503, 504};
 
   @override
-  bool get isConfigured => AppConfig.hasAiCredentials;
+  bool get isConfigured => _apiKey.isNotEmpty;
 
   @override
   Future<List<FoodRecommendation>> suggestMeals(
@@ -27,23 +34,15 @@ class GeminiAiService implements AiService {
       throw const AiUnavailable('No GEMINI_API_KEY configured.');
     }
 
-    final uri = Uri.https(
-      'generativelanguage.googleapis.com',
-      '/v1beta/models/${AppConfig.geminiModel}:generateContent',
-    );
+    final body = jsonEncode(_requestBody(preferences, exclude, variation));
 
-    late final http.Response response;
+    http.Response response;
     try {
-      response = await _client
-          .post(
-            uri,
-            headers: {
-              'Content-Type': 'application/json',
-              'x-goog-api-key': AppConfig.geminiApiKey,
-            },
-            body: jsonEncode(_requestBody(preferences, exclude, variation)),
-          )
-          .timeout(_timeout);
+      response = await _send(body);
+      if (_transientCodes.contains(response.statusCode)) {
+        await Future<void>.delayed(_retryDelay);
+        response = await _send(body);
+      }
     } catch (error) {
       throw AiUnavailable('Could not reach the recommendation model. $error');
     }
@@ -57,6 +56,24 @@ class GeminiAiService implements AiService {
       throw const AiUnavailable('The model returned no usable meals.');
     }
     return meals;
+  }
+
+  Future<http.Response> _send(String body) {
+    final uri = Uri.https(
+      'generativelanguage.googleapis.com',
+      '/v1beta/models/$_model:generateContent',
+    );
+
+    return _client
+        .post(
+          uri,
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': _apiKey,
+          },
+          body: body,
+        )
+        .timeout(_timeout);
   }
 
   Map<String, dynamic> _requestBody(
@@ -95,6 +112,7 @@ class GeminiAiService implements AiService {
       ],
       'generationConfig': {
         'temperature': 0.9,
+        'thinkingConfig': {'thinkingLevel': 'low'},
         'responseMimeType': 'application/json',
         'responseSchema': _schema,
       },
